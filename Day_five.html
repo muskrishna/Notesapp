@@ -1,0 +1,142 @@
+<!-- day5.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Day 5 - HTML Media</title>
+  
+</head>
+<body>
+  <header>
+    <h1>Day 5 - HTML Media</h1>
+    <nav>
+      <a href="Frist.html">Home</a> |
+      <a href="Day_tow.html">Day Two</a> |
+      <a href="Day_three.html">Day Three</a> |
+      <a href="Day_four.html">Day Four</a> |
+      <a href="Day_five.html">Day Five</a> 
+    </nav>
+  </header>
+
+  <main>
+    <h2>First Principle: The Web is More Than Text and Images</h2>
+    <p>The fundamental truth is that a webpage should be able to deliver any kind of content, not just static text and pictures. For years, this was a major problem. To play a video or audio file, browsers had to rely on third-party plugins like Adobe Flash, QuickTime, or Silverlight. This was inefficient, insecure, and inconsistent across different computers.</p>
+
+    <h3>The Core Problem</h3>
+    <p>How can we embed video and audio into a webpage in a <strong>standardized, native, and plugin-free</strong> way? We need a universal system that works on every modern browser, from a desktop PC to a mobile phone, without requiring the user to install anything extra.</p>
+
+    <h3>The Logical Solution: The HTML5 &lt;video&gt; and &lt;audio&gt; Tags</h3>
+    <p>The solution was to create dedicated HTML tags whose sole purpose is to embed and control media.</p>
+
+    <hr>
+
+    <h2>Part 1: The Basics - Getting a Video on the Page</h2>
+    <pre><code>&lt;!-- This is the most basic implementation --&gt;
+&lt;video src="my-awesome-video.mp4"&gt;&lt;/video&gt;
+</code></pre>
+
+    <p><strong>The Problem:</strong> If you put this on a page, you'll just see the first frame of the video as a static image. You can't play it, pause it, or change the volume. It's not a video player; it's just a video frame.</p>
+
+    <p><strong>The Solution:</strong> Add the <code>controls</code> attribute.</p>
+    <pre><code>&lt;video src="my-awesome-video.mp4" controls&gt;&lt;/video&gt;
+</code></pre>
+
+    <p><strong>Result:</strong> You now have a fully functional video player with controls.</p>
+
+    <h2>Part 2: Intermediate - More Control with Attributes</h2>
+    <pre><code>&lt;video src="video.mp4" width="640" height="360" controls&gt;&lt;/video&gt;
+
+&lt;video src="video.mp4" autoplay muted controls&gt;&lt;/video&gt;
+
+&lt;video src="video.mp4" poster="images/video-thumbnail.jpg" controls&gt;&lt;/video&gt;
+</code></pre>
+
+    <h2>Part 3: The &lt;audio&gt; Tag</h2>
+    <pre><code>&lt;p&gt;Listen to our theme song:&lt;/p&gt;
+&lt;audio src="audio/theme-song.mp3" controls&gt;&lt;/audio&gt;
+</code></pre>
+
+    <h2>Part 4: Advanced & Professional - Solving Real-World Problems</h2>
+
+    <h3>Problem #1: Not all browsers support the same video formats.</h3>
+    <pre><code>&lt;video controls poster="images/thumbnail.jpg"&gt;
+  &lt;source src="videos/my-video.webm" type="video/webm"&gt;
+  &lt;source src="videos/my-video.mp4" type="video/mp4"&gt;
+  Sorry, your browser doesn't support embedded videos.
+&lt;/video&gt;
+</code></pre>
+
+    <h3>Problem #2: Accessibility with &lt;track&gt;</h3>
+    <pre><code>&lt;video controls&gt;
+  &lt;source src="video.webm" type="video/webm"&gt;
+  &lt;source src="video.mp4" type="video/mp4"&gt;
+
+  &lt;track src="captions_en.vtt" kind="captions" srclang="en" label="English"&gt;
+  &lt;track src="subtitles_es.vtt" kind="subtitles" srclang="es" label="Español"&gt;
+&lt;/video&gt;
+</code></pre>
+
+    <h2>The Robust & Professional Method</h2>
+    <pre><code>&lt;video width="320" height="240" controls&gt;
+  &lt;source src="movie.mp4" type="video/mp4"&gt;
+  &lt;source src="movie.ogg" type="video/ogg"&gt;
+  Your browser does not support the video tag.
+&lt;/video&gt;
+</code></pre>
+
+    <h2>Simple & Direct Method</h2>
+    <pre><code>&lt;video src="a.mp4" controls&gt;&lt;/video&gt;
+</code></pre>
+
+    <h3>Comparison Table</h3>
+    <table border="1" cellpadding="5">
+      <tr><th>Feature</th><th>&lt;source&gt; Method</th><th>src Method</th></tr>
+      <tr><td>Browser Compatibility</td><td>Excellent</td><td>Good but not guaranteed</td></tr>
+      <tr><td>Flexibility</td><td>High</td><td>Low</td></tr>
+      <tr><td>Simplicity</td><td>Complex</td><td>Simple</td></tr>
+      <tr><td>Fallback</td><td>Yes</td><td>No</td></tr>
+      <tr><td>Best Use</td><td>Public Websites</td><td>Quick Tests</td></tr>
+    </table>
+
+    <h2>HTML Entities</h2>
+    <p><strong>Example 1 (Entity Name):</strong></p>
+    <pre><code>&amp;copy;
+
+&lt;footer&gt;
+  &lt;p&gt;Copyright &amp;copy; 2024 My Awesome Website. All Rights Reserved.&lt;/p&gt;
+&lt;/footer&gt;
+</code></pre>
+
+    <p><strong>Example 2 (Entity Number):</strong></p>
+    <pre><code>&amp;#169;
+
+&lt;footer&gt;
+  &lt;p&gt;Copyright &amp;#169; 2024 My Awesome Website. All Rights Reserved.&lt;/p&gt;
+&lt;/footer&gt;
+</code></pre>
+
+    <h3>Other Common Entities</h3>
+    <table border="1" cellpadding="5">
+      <tr><th>Symbol</th><th>Description</th><th>Entity Name</th><th>Entity Number</th></tr>
+      <tr><td>©</td><td>Copyright</td><td>&amp;copy;</td><td>&amp;#169;</td></tr>
+      <tr><td>®</td><td>Registered Trademark</td><td>&amp;reg;</td><td>&amp;#174;</td></tr>
+      <tr><td>™</td><td>Trademark</td><td>&amp;trade;</td><td>&amp;#8482;</td></tr>
+      <tr><td>&lt;</td><td>Less-than</td><td>&amp;lt;</td><td>&amp;#60;</td></tr>
+      <tr><td>&gt;</td><td>Greater-than</td><td>&amp;gt;</td><td>&amp;#62;</td></tr>
+      <tr><td>&amp;</td><td>Ampersand</td><td>&amp;amp;</td><td>&amp;#38;</td></tr>
+      <tr><td>"</td><td>Double Quote</td><td>&amp;quot;</td><td>&amp;#34;</td></tr>
+      <tr><td>€</td><td>Euro Sign</td><td>&amp;euro;</td><td>&amp;#8364;</td></tr>
+    </table>
+
+    <h2>Related Video lecture</h2>
+    <iframe src="https://youtube.com/embed/NGYp1zCBthk?si=xbGvTU2KDtD3wpE3" allowfullscreen></iframe>
+  </main>
+  <hr>
+
+ <footer>
+    <h2>Source code Link</h2>
+    <a href="https://github.com/coderarmy-notes/mern-stack-course">Source code</a>
+  </footer>
+</body>
+</html>

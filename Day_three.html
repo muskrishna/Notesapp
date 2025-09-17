@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillSpark - Day 03</title>
+</head>
+<body>
+    <main>
+        <nav>
+            <h1>Day 03 - File Paths</h1>
+            <ul>
+               <a href="Frist.html">Home</a> |
+      <a href="Day_tow.html">Day Two</a> |
+      <a href="Day_three.html">Day Three</a> |
+      <a href="Day_four.html">Day Four</a> |
+      <a href="Day_five.html">Day Five</a> 
+            </ul>
+        </nav>
+
+        <!-- Content Section -->
+        <ol>
+            <h2><li>File Path System</li></h2>
+            <p><b>A website is not one single file.</b> It's a collection of different files (HTML, CSS, JS, images, videos, fonts) organized into folders. <br>
+            A <b>file path</b> is the address that tells the browser where to find a file.</p>
+
+            <h3>Relative File Paths</h3>
+            <p>Used 99% of the time for linking your own files (images, CSS, other HTML pages).</p>
+
+            <pre>
+my-website/
+├── index.html
+├── about.html
+├── images/
+│   ├── logo.png
+│   └── hero.jpg
+└── pages/
+    ├── contact.html
+    └── terms.html
+            </pre>
+
+            <ul>
+                <li><b>Same Folder:</b>  
+                    <code>&lt;a href="about.html"&gt;About Us&lt;/a&gt;</code>
+                </li>
+                <li><b>Sub-Folder:</b>  
+                    <code>&lt;img src="images/logo.png"&gt;</code>
+                </li>
+                <li><b>Parent Folder:</b>  
+                    <code>&lt;img src="../images/logo.png"&gt;</code>
+                </li>
+            </ul>
+
+            <h3>Absolute File Paths</h3>
+            <p>Always use when linking to external websites/resources.</p>
+            <pre>
+&lt;a href="https://www.google.com"&gt;Google&lt;/a&gt;
+&lt;img src="https://upload.wikimedia.org/.../Html5_logo.svg"&gt;
+            </pre>
+
+            <h3>Windows vs macOS/Linux</h3>
+            <table border="1" cellpadding="5">
+                <tr>
+                    <th>Feature</th>
+                    <th>Windows</th>
+                    <th>macOS/Linux</th>
+                </tr>
+                <tr>
+                    <td>Starting Point (Root)</td>
+                    <td>Drive Letter (C:\)</td>
+                    <td>Single Slash (/)</td>
+                </tr>
+                <tr>
+                    <td>Separator</td>
+                    <td>Backslash (\)</td>
+                    <td>Forward Slash (/)</td>
+                </tr>
+                <tr>
+                    <td>Example</td>
+                    <td>C:\Users\JohnDoe\Documents\report.docx</td>
+                    <td>/Users/johndoe/Documents/report.docx</td>
+                </tr>
+            </table>
+
+            <h2><li>HTML Boilerplate</li></h2>
+            <p>The standard template every HTML page should start with:</p>
+            <pre>
+&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Document&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;
+            </pre>
+
+            <ul>
+                <li><b>&lt;!DOCTYPE html&gt;</b> → Tells browser to use HTML5.</li>
+                <li><b>&lt;html lang="en"&gt;</b> → Declares page language.</li>
+                <li><b>&lt;meta charset="UTF-8"&gt;</b> → Prevents text encoding issues.</li>
+                <li><b>&lt;meta name="viewport"&gt;</b> → Makes website mobile friendly.</li>
+                <li><b>&lt;title&gt;</b> → Defines tab title.</li>
+                <li><b>&lt;body&gt;</b> → All visible content goes here.</li>
+            </ul>
+
+            <h2><li>Multipage Website</li></h2>
+            <p>A website usually has multiple pages (Home, About, Contact). They are connected using navigation menus created with <code>&lt;a&gt;</code> tags.</p>
+
+            <h2><li>The &lt;div&gt; Tag</li></h2>
+            <p>Used as a <b>generic container</b> to group elements together.</p>
+            <pre>
+&lt;div&gt;
+   &lt;img src="avatar.png"&gt;
+   &lt;h2&gt;Arjun Kumar&lt;/h2&gt;
+   &lt;p&gt;Loves to code&lt;/p&gt;
+&lt;/div&gt;
+            </pre>
+
+            <h2><li>class and id</li></h2>
+            <p><b>id:</b> Unique identifier (used once). <br>
+            <b>class:</b> Reusable label (used multiple times).</p>
+            <pre>
+&lt;div id="main-header"&gt;Header&lt;/div&gt;
+&lt;div class="profile-card"&gt;User1&lt;/div&gt;
+&lt;div class="profile-card"&gt;User2&lt;/div&gt;
+            </pre>
+
+            <h2><li>The &lt;span&gt; Tag</li></h2>
+            <p>Used to style a <b>part of text inline</b> without breaking line.</p>
+            <pre>
+&lt;p&gt;This is very &lt;span class="highlight"&gt;important&lt;/span&gt; info.&lt;/p&gt;
+            </pre>
+
+            <h2><li>Semantic Tags</li></h2>
+            <ul>
+                <li><b>&lt;header&gt;</b> → Top section (logo, nav).</li>
+                <li><b>&lt;footer&gt;</b> → Bottom section (contact, copyright).</li>
+                <li><b>&lt;main&gt;</b> → Unique main content (only one per page).</li>
+            </ul>
+
+            <h2>Related video lecture</h2>
+            <iframe src="https://youtube.com/embed/k78lNSAB8VY?si=bHJ5SoniK39CQAl2" allowfullscreen></iframe>
+
+            <h2>Next Topic</h2>
+            <ul>
+                <li><a href="Day_four.html">HTML Forms</a></li>
+                <li><a href="Day_four.html">Input Elements</a></li>
+            </ul>
+            <hr>
+        </ol>
+    </main>
+   <footer>
+    <h2>Source code Link</h2>
+    <a href="https://github.com/coderarmy-notes/mern-stack-course">Source code</a>
+  </footer>
+</body>
+</html>
